@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 import os
 from dotenv import load_dotenv
+import fastapi_swagger_dark as fsd
 
 from routers import files, info
 from utils.date import sync_databases_by_year_sections
@@ -41,7 +42,7 @@ app = FastAPI(
 
 app.include_router(files.router, prefix="/api", tags=["files"])
 app.include_router(info.router, prefix="/api", tags=["info"])
-
+fsd.install(app, path="/docs")
 
 @app.get("/")
 def root():

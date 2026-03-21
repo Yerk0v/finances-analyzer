@@ -1,7 +1,7 @@
 import requests
 import re
 from typing import Dict, List, Optional
-from models import DatabaseMapping, get_db
+from .models import DatabaseMapping, get_db
 from datetime import datetime
 
 def get_child_databases(page_id: str, api_key: str, version: str) -> List[Dict]:

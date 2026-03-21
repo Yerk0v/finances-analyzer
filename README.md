@@ -17,9 +17,10 @@ API built with FastAPI to synchronize banking transactions from Excel files to N
 ├── main.py                 # Main FastAPI application
 ├── pyproject.toml         # Project configuration and dependencies
 ├── schemas.py             # Pydantic models
+├── docker-compose.yaml    # Docker services configuration
+├── Dockerfile            # FastAPI service image
 ├── database/
-│   ├── connection.py      # Database connection
-│   ├── models.py          # SQLAlchemy models
+│   ├── models.py          # SQLAlchemy models and DB config
 │   └── sync.py            # Sync operations
 ├── routers/
 │   ├── files.py           # File upload endpoints

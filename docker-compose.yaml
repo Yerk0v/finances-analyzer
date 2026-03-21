@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: finances_postgres
+    environment:
+      POSTGRES_DB: finances
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - finances_network
+
+  api:
+    build: .
+    container_name: finances_api
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/finances
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+    networks:
+      - finances_network
+    command: uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env 
+      
+volumes:
+  postgres_data:
+
+networks:
+  finances_network:
+    driver: bridge

@@ -51,3 +51,10 @@ class AvailableMonth(BaseModel):
     month: int
     database_id: str
     name: str
+
+
+class UploadRequest(BaseModel):
+    """Esquema para solicitud de upload"""
+    year: int
+    month: int
+    skip_duplicates: Optional[bool] = True
